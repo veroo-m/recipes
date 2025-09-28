@@ -1,12 +1,32 @@
-import { useState } from "react";
-import { ModalComponent } from "./ModalComponent";
+import { useRef } from "react";
 
 export function ImportCSVComponent() {
-  const [isClicked, setIsClicked] = useState<boolean>(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  return !isClicked ? (
-    <button onClick={() => setIsClicked(true)}>Import CSV</button>
-  ) : (
-    <ModalComponent />
+  const handleOnClick = () => {
+    if (fileInputRef.current) {
+      fileInputRef.current.click();
+    }
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) {
+      return;
+    }
+    event.target.value = "";
+  };
+
+  return (
+    <div className="drag-and-drop-container">
+      <input
+        style={{ display: "none" }}
+        ref={fileInputRef}
+        type="file"
+        onChange={handleFileChange}
+      />
+
+      <button onClick={handleOnClick}>Select</button>
+    </div>
   );
 }

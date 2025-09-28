@@ -47,3 +47,23 @@
   gap: 100px;
   justify-content: center;
 }
+
+.drag-and-drop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  width: 600px;
+  height: 200px;
+  border: 2px dashed #ccc;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+}
+
+.drag-and-drop-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
