@@ -1,3 +1,12 @@
+import { useState } from "react";
+import { ModalComponent } from "./ModalComponent";
+
 export function ImportCSVComponent() {
-  return <button>Import CSV</button>;
+  const [isClicked, setIsClicked] = useState<boolean>(false);
+
+  return !isClicked ? (
+    <button onClick={() => setIsClicked(true)}>Import CSV</button>
+  ) : (
+    <ModalComponent />
+  );
 }
