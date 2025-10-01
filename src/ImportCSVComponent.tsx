@@ -24,6 +24,7 @@ export function ImportCSVComponent() {
         ref={fileInputRef}
         type="file"
         onChange={handleFileChange}
+        accept=".csv"
       />
 
       <button onClick={handleOnClick}>Select</button>
