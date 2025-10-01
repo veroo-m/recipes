@@ -1,6 +1,8 @@
 import { useRef } from "react";
+import { useCSVData } from "./util/cvs";
 
 export function ImportCSVComponent() {
+  const { parseCSVFile } = useCSVData();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleOnClick = () => {
@@ -14,6 +16,7 @@ export function ImportCSVComponent() {
     if (!file) {
       return;
     }
+    parseCSVFile(file);
     event.target.value = "";
   };
 
