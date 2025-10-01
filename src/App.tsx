@@ -2,9 +2,11 @@ import "./App.css";
 import { ImportCSVComponent } from "./ImportCSVComponent";
 import { FieldsComponent } from "./FieldsComponent";
 import { MenuComponent } from "./MenuComponent";
+import { useCSVData } from "./util/cvs";
 
 function App() {
-  const isCSVImported = true;
+  const { isFileImported, recipes } = useCSVData();
+
   return (
     <>
       <h1>🍽️ Welcome to the Weekly Menu App</h1>
@@ -13,7 +15,7 @@ function App() {
         Because we want to have a hot girl summer next year 🔥
       </p>
       <ImportCSVComponent />
-      {!isCSVImported ? (
+      {!isFileImported ? (
         <div>
           <div>Weekly Targets</div>
           <div className="weekly-targets">
