@@ -5,7 +5,7 @@ import { CSVDataContext } from "../util/cvs";
 export interface Recipe {
   name: string;
   calories: number;
-  protein: number;
+  proteins: number;
   fat: number;
   carbs: number;
 }
@@ -25,7 +25,8 @@ export function CSVProvider({ children }: { children: React.ReactNode }) {
     Papa.parse(file, {
       header: true,
       skipEmptyLines: true,
-      transformHeader: (header) => header.trim(),
+      dynamicTyping: true,
+      transformHeader: (header) => header.trim().toLowerCase(),
       transform: (value) => value.trim(),
       complete: function (results) {
         const recipes = results.data as Recipe[];
