@@ -3,9 +3,13 @@ import { ImportCSVComponent } from "./ImportCSVComponent";
 import { FieldsComponent } from "./FieldsComponent";
 import { MenuComponent } from "./MenuComponent";
 import { useCSVData } from "./util/cvs";
+import { generateDailyMenu } from "./util/menuGenerator";
+import { useMemo } from "react";
 
 function App() {
   const { isFileImported, recipes } = useCSVData();
+
+  const dailyMenu = useMemo(() => generateDailyMenu(recipes), [recipes]);
 
   return (
     <>
@@ -24,7 +28,7 @@ function App() {
           </div>
         </div>
       ) : (
-        <MenuComponent />
+        <MenuComponent dailyMenu={dailyMenu} />
       )}
     </>
   );
