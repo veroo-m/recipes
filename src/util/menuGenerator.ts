@@ -8,26 +8,6 @@ export interface DailyMenu {
   carbs: number;
 }
 
-export function generateDailyMenu(recipes: Recipe[]): DailyMenu | null {
-  if (recipes.length === 0) {
-    return null;
-  }
-
-  let matchedRecipes: Recipe[] = [];
-
-  while (matchedRecipes.length === 0) {
-    matchedRecipes = matchRecipes(recipes);
-  }
-
-  return {
-    recipes: [matchedRecipes[0].name, matchedRecipes[1].name],
-    totalCalories: matchedRecipes[0].calories + matchedRecipes[1].calories,
-    totalProtein: matchedRecipes[0].proteins + matchedRecipes[1].proteins,
-    totalFat: matchedRecipes[0].fat + matchedRecipes[1].fat,
-    totalCarbs: matchedRecipes[0].carbs + matchedRecipes[1].carbs,
-  };
-}
-
 const matchRecipes = (recipes: Recipe[]) => {
   const randomRecipe =
     recipes[Math.floor(Math.random() * (recipes.length - 0))];
@@ -39,8 +19,34 @@ const matchRecipes = (recipes: Recipe[]) => {
       recipe.proteins + randomRecipe.proteins === 110
     );
   });
-
   if (matchingRecipes.length === 0) {
     return [];
-  } else return [...matchingRecipes, randomRecipe];
+  }
+
+  const matchingRecipe =
+    matchingRecipes[Math.floor(Math.random() * (matchingRecipes.length - 0))];
+
+  return [matchingRecipe, randomRecipe];
 };
+
+export function generateDailyMenu(recipes: Recipe[]): DailyMenu | null {
+  if (recipes.length === 0) {
+    return null;
+  }
+
+  let matchedRecipes: Recipe[] = [];
+
+  while (matchedRecipes.length === 0) {
+    matchedRecipes = matchRecipes(recipes);
+  }
+
+  const [lunchMenu, dinnerMenu] = matchedRecipes;
+
+  return {
+    recipes: [lunchMenu, dinnerMenu],
+    calories: lunchMenu.calories + dinnerMenu.calories,
+    proteins: lunchMenu.proteins + dinnerMenu.proteins,
+    fat: lunchMenu.fat + dinnerMenu.fat,
+    carbs: lunchMenu.carbs + dinnerMenu.carbs,
+  };
+}
