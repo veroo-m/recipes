@@ -1,7 +1,7 @@
 type Props = {
   name: string;
 };
-export function FieldsComponent({ name }: Props) {
+export function TextInputComponent({ name }: Props) {
   return (
     <div>
       <div>{name}</div>

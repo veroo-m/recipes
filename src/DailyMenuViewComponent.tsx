@@ -1,11 +1,11 @@
 import type { DailyMenu } from "./util/menuGenerator";
-import MacrosComponent from "./MenuComponent";
+import MacrosComponent from "./MealCardComponent";
 
 type Props = {
   dailyMenu: DailyMenu | null;
 };
 
-export function MenuComponent({ dailyMenu }: Props) {
+export function DailyMenuViewComponent({ dailyMenu }: Props) {
   if (!dailyMenu) {
     return <div>No daily menu</div>;
   }

@@ -1,7 +1,7 @@
 import "./App.css";
 import { ImportCSVComponent } from "./ImportCSVComponent";
-import { FieldsComponent } from "./FieldsComponent";
-import { MenuComponent } from "./MenuComponent";
+import { TextInputComponent } from "./TextInputComponent";
+import { DailyMenuViewComponent } from "./DailyMenuViewComponent";
 import { useCSVData } from "./util/cvs";
 import { generateDailyMenu } from "./util/menuGenerator";
 import { useMemo } from "react";
@@ -23,12 +23,12 @@ function App() {
         <div>
           <div>Weekly Targets</div>
           <div className="weekly-targets">
-            <FieldsComponent name="calories" />
-            <FieldsComponent name="protein" />
+            <TextInputComponent name="calories" />
+            <TextInputComponent name="protein" />
           </div>
         </div>
       ) : (
-        <MenuComponent dailyMenu={dailyMenu} />
+        <DailyMenuViewComponent dailyMenu={dailyMenu} />
       )}
     </>
   );
