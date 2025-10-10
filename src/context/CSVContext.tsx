@@ -2,8 +2,10 @@ import { useState } from "react";
 import Papa from "papaparse";
 import { CSVDataContext } from "../util/cvs";
 
-export interface Recipe {
-  name: string;
+export interface FoodItem {
+  category: string;
+  item: string;
+  servingSize: string;
   calories: number;
   proteins: number;
   fat: number;
@@ -11,15 +13,15 @@ export interface Recipe {
 }
 
 export interface CSVContextType {
-  recipes: Recipe[];
+  foodItems: FoodItem[];
   isFileImported: boolean;
   parseCSVFile: (file: File) => void;
 }
 
 export function CSVProvider({ children }: { children: React.ReactNode }) {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [foodItems, setFoodItems] = useState<FoodItem[] | []>([]);
 
-  const isFileImported = recipes.length > 0;
+  const isFileImported = foodItems.length > 0;
 
   const parseCSVFile = (file: File) => {
     Papa.parse(file, {
@@ -29,14 +31,14 @@ export function CSVProvider({ children }: { children: React.ReactNode }) {
       transformHeader: (header) => header.trim().toLowerCase(),
       transform: (value) => value.trim(),
       complete: function (results) {
-        const recipes = results.data as Recipe[];
-        setRecipes(recipes);
+        const foodItems = results.data as FoodItem[];
+        setFoodItems(foodItems);
       },
     });
   };
 
   const value = {
-    recipes,
+    foodItems,
     isFileImported,
     parseCSVFile,
   };

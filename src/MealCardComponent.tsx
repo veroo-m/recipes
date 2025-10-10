@@ -1,7 +1,7 @@
-import type { Recipe } from "./context/CSVContext";
+import type { FoodItem } from "./context/CSVContext";
 type MacrosComponentProps = {
   title: string;
-  menu: Recipe;
+  menu: FoodItem;
 };
 
 export default function MealCardComponent({
@@ -11,7 +11,9 @@ export default function MealCardComponent({
   return (
     <div>
       {title}
-      <div>Recipe: {menu.name}</div>
+      <div>Category: {menu.category}</div>
+      <div>Serving Size: {menu.servingSize}</div>
+      <div>Food: {menu.item}</div>
       <div>Calories: {menu.calories}</div>
       <div>Proteins: {menu.proteins}</div>
       <div>Carbs: {menu.carbs}</div>

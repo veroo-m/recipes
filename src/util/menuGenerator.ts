@@ -1,14 +1,14 @@
-import type { Recipe } from "../context/CSVContext";
+import type { FoodItem } from "../context/CSVContext";
 
 export interface DailyMenu {
-  recipes: Recipe[];
+  recipes: FoodItem[];
   calories: number;
   proteins: number;
   fat: number;
   carbs: number;
 }
 
-const matchRecipes = (recipes: Recipe[]) => {
+const matchRecipes = (recipes: FoodItem[]) => {
   const randomRecipe =
     recipes[Math.floor(Math.random() * (recipes.length - 0))];
 
@@ -29,12 +29,12 @@ const matchRecipes = (recipes: Recipe[]) => {
   return [matchingRecipe, randomRecipe];
 };
 
-export function generateDailyMenu(recipes: Recipe[]): DailyMenu | null {
+export function generateDailyMenu(recipes: FoodItem[]): DailyMenu | null {
   if (recipes.length === 0) {
     return null;
   }
 
-  let matchedRecipes: Recipe[] = [];
+  let matchedRecipes: FoodItem[] = [];
 
   while (matchedRecipes.length === 0) {
     matchedRecipes = matchRecipes(recipes);
