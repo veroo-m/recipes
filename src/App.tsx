@@ -3,15 +3,13 @@ import { ImportCSVComponent } from "./ImportCSVComponent";
 import { TextInputComponent } from "./TextInputComponent";
 import { DailyMenuViewComponent } from "./DailyMenuViewComponent";
 import { useCSVData } from "./util/cvs";
-//import { generateDailyMenu } from "./util/menuGenerator";
-//import { useMemo } from "react";
+import { matchFoodItems } from "./util/menuGenerator";
+import { useMemo } from "react";
 
 function App() {
   const { isFileImported, foodItems } = useCSVData();
 
-  console.log(foodItems);
-
-  //const dailyMenu = useMemo(() => generateDailyMenu(recipes), [recipes]);
+  const dailyMenu = useMemo(() => matchFoodItems(foodItems), [foodItems]);
 
   return (
     <>

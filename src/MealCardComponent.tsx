@@ -12,7 +12,7 @@ export default function MealCardComponent({
     <div>
       {title}
       <div>Category: {menu.category}</div>
-      <div>Serving Size: {menu.servingSize}</div>
+      <div>Serving Size: {menu.portion}</div>
       <div>Food: {menu.item}</div>
       <div>Calories: {menu.calories}</div>
       <div>Proteins: {menu.proteins}</div>

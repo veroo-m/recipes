@@ -10,7 +10,7 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
     return <div>No daily menu</div>;
   }
 
-  const [lunchMenu, dinnerMenu] = dailyMenu.recipes;
+  const [lunchMenu, dinnerMenu] = dailyMenu.recipe;
 
   return (
     <div>
@@ -23,10 +23,10 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
           <MacrosComponent title="Dinner Menu" menu={dinnerMenu} />
         </div>
       </div>
-      <div>Total Calories: {dailyMenu.calories}</div>
-      <div>Total Proteins: {dailyMenu.proteins}</div>
-      <div>Total Carbs: {dailyMenu.carbs}</div>
-      <div>Total Fat: {dailyMenu.fat}</div>
+      <div>Total Calories: {}</div>
+      <div>Total Proteins: {}</div>
+      <div>Total Carbs: {}</div>
+      <div>Total Fat: {}</div>
     </div>
   );
 }

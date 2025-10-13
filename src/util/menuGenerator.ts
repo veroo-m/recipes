@@ -1,52 +1,51 @@
 import type { FoodItem } from "../context/CSVContext";
 
 export interface DailyMenu {
-  recipes: FoodItem[];
-  calories: number;
-  proteins: number;
-  fat: number;
-  carbs: number;
+  recipe: FoodItem[];
 }
 
-const matchRecipes = (recipes: FoodItem[]) => {
-  const randomRecipe =
-    recipes[Math.floor(Math.random() * (recipes.length - 0))];
+const MATCH_TARGET_CALORIES = 1500;
 
-  const matchingRecipes = recipes.filter((recipe) => {
-    return (
-      recipe !== randomRecipe &&
-      recipe.calories + randomRecipe.calories === 1450 &&
-      recipe.proteins + randomRecipe.proteins === 110
-    );
-  });
-  if (matchingRecipes.length === 0) {
-    return [];
-  }
+function getRandomInt(min: number, max: number) {
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+}
 
-  const matchingRecipe =
-    matchingRecipes[Math.floor(Math.random() * (matchingRecipes.length - 0))];
+export const matchFoodItems = (foodItems: FoodItem[]) => {
+  if (foodItems.length === 0) return;
 
-  return [matchingRecipe, randomRecipe];
-};
+  // don't call it protein. Protein is idiosyncratic for your diet
+  const protein = foodItems.filter(
+    (item) => item.category.toLowerCase() === "protein"
+  )[0]; // Potential undefined error if no protein is found
 
-export function generateDailyMenu(recipes: FoodItem[]): DailyMenu | null {
-  if (recipes.length === 0) {
-    return null;
-  }
+  const otherFoods = foodItems.filter(
+    (item) => item.category.toLowerCase() !== "protein"
+  );
 
-  let matchedRecipes: FoodItem[] = [];
+  const caloriesFromProtein = protein.calories;
 
-  while (matchedRecipes.length === 0) {
-    matchedRecipes = matchRecipes(recipes);
-  }
+  const gramsNeededProtein = protein.portion; // not needed
 
-  const [lunchMenu, dinnerMenu] = matchedRecipes;
+  const randomFood = otherFoods[getRandomInt(0, otherFoods.length)];
+
+  const remainingCalories = MATCH_TARGET_CALORIES - caloriesFromProtein;
+
+  const gramsNeeded = Math.round(
+    remainingCalories / (randomFood.calories / 100)
+  );
+
+  console.log(
+    "total calories",
+    protein.calories + (randomFood.calories / 100) * gramsNeeded
+  );
+
+  console.log("protein", protein);
+  console.log("randomFood", randomFood);
+  console.log("gramsNeeded", gramsNeeded);
 
   return {
-    recipes: [lunchMenu, dinnerMenu],
-    calories: lunchMenu.calories + dinnerMenu.calories,
-    proteins: lunchMenu.proteins + dinnerMenu.proteins,
-    fat: lunchMenu.fat + dinnerMenu.fat,
-    carbs: lunchMenu.carbs + dinnerMenu.carbs,
+    recipe: [protein, randomFood, gramsNeededProtein, gramsNeeded],
   };
-}
+};

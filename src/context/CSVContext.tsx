@@ -5,7 +5,7 @@ import { CSVDataContext } from "../util/cvs";
 export interface FoodItem {
   category: string;
   item: string;
-  servingSize: string;
+  portion: string;
   calories: number;
   proteins: number;
   fat: number;
