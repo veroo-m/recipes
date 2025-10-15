@@ -1,5 +1,12 @@
 import type { FoodItem } from "../context/CSVContext";
 
+export interface Meal {
+  base: FoodItem;
+  nonBase: FoodItem;
+  portionNeeded: number;
+  vegetableTotalCalories: number;
+}
+
 export interface DailyMenu {
   recipe: FoodItem[];
 }
@@ -29,21 +36,20 @@ function getRandomInt(min: number, max: number) {
   return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
 }
 
-export const matchFoodItems = (foodItems: FoodItem[]) => {
+export const createMeal = (foodItems: FoodItem[]) => {
   if (foodItems.length === 0) return;
 
-  // don't call it protein. Protein is idiosyncratic for your diet
-  const protein = foodItems.filter(
+  const base = foodItems.filter(
     (item) => item.category.toLowerCase() === "protein"
-  )[0]; // Potential undefined error if no protein is found
+  )[0];
+
+  if (!base) return;
 
   const otherFoods = foodItems.filter(
     (item) => item.category.toLowerCase() !== "protein"
   );
 
-  const caloriesFromProtein = protein.calories;
-
-  const gramsNeededProtein = protein.portion;
+  const caloriesFromProtein = base.calories;
 
   const randomFood = otherFoods[getRandomInt(0, otherFoods.length)];
 
@@ -54,17 +60,14 @@ export const matchFoodItems = (foodItems: FoodItem[]) => {
   );
 
   const portionNeeded = gramsNeeded / 100;
-
-  console.log("protein", protein);
-  console.log("randomFood", randomFood);
-  console.log("Portion needed: each portion is 100gr ", portionNeeded);
-
-  console.log(
-    "total calories",
-    protein.calories + (randomFood.calories * gramsNeeded) / 100
+  const nonBaseTotalCalories = Math.round(
+    (randomFood.calories * gramsNeeded) / 100
   );
 
   return {
-    recipe: [protein, randomFood, gramsNeededProtein, gramsNeeded],
+    base: base,
+    nonBase: randomFood,
+    portionNeeded: portionNeeded,
+    vegetableTotalCalories: nonBaseTotalCalories,
   };
 };
