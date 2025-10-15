@@ -12,9 +12,9 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
 
   const { lunch, dinner } = dailyMenu;
 
-  const lunchTotalCalories = lunch.base.calories + lunch.vegetableTotalCalories;
+  const lunchTotalCalories = lunch.base.calories + lunch.nonBaseTotalCalories;
   const dinnerTotalCalories =
-    dinner.base.calories + dinner.vegetableTotalCalories;
+    dinner.base.calories + dinner.nonBaseTotalCalories;
 
   const totalDailyCalories = lunchTotalCalories + dinnerTotalCalories;
 
@@ -28,7 +28,7 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
           <MacrosComponent title="Protein" menu={lunch.base} />
           <MacrosComponent
             title={`${lunch.nonBase.item} (${Math.round(
-              lunch.portionNeeded * 100
+              lunch.nonBasePortionNeeded * 100
             )}g)`}
             menu={lunch.nonBase}
           />
@@ -39,7 +39,7 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
           <MacrosComponent title="Protein" menu={dinner.base} />
           <MacrosComponent
             title={`${dinner.nonBase.item} (${Math.round(
-              dinner.portionNeeded * 100
+              dinner.nonBasePortionNeeded * 100
             )}g)`}
             menu={dinner.nonBase}
           />

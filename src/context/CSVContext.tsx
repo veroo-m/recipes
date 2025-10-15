@@ -19,7 +19,7 @@ export interface CSVContextType {
 }
 
 export function CSVProvider({ children }: { children: React.ReactNode }) {
-  const [foodItems, setFoodItems] = useState<FoodItem[] | []>([]);
+  const [foodItems, setFoodItems] = useState<FoodItem[]>([]);
 
   const isFileImported = foodItems.length > 0;
 

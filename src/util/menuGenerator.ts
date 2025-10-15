@@ -3,8 +3,8 @@ import type { FoodItem } from "../context/CSVContext";
 export interface Meal {
   base: FoodItem;
   nonBase: FoodItem;
-  portionNeeded: number;
-  vegetableTotalCalories: number;
+  nonBasePortionNeeded: number;
+  nonBaseTotalCalories: number;
 }
 
 export interface DailyMenu {
@@ -37,7 +37,7 @@ function getRandomInt(min: number, max: number) {
   return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
 }
 
-export const createMeal = (foodItems: FoodItem[]) => {
+export const createMeal = (foodItems: FoodItem[]): Meal | undefined => {
   if (foodItems.length === 0) return;
 
   const base = foodItems.filter(
@@ -68,8 +68,8 @@ export const createMeal = (foodItems: FoodItem[]) => {
   return {
     base: base,
     nonBase: randomFood,
-    portionNeeded: portionNeeded,
-    vegetableTotalCalories: nonBaseTotalCalories,
+    nonBasePortionNeeded: portionNeeded,
+    nonBaseTotalCalories: nonBaseTotalCalories,
   };
 };
 
@@ -95,7 +95,7 @@ export const getTotalProteins = (dailyMenu: DailyMenu) => {
   return (
     dailyMenu.lunch.base.proteins +
     dailyMenu.dinner.base.proteins +
-    dailyMenu.lunch.nonBase.proteins * dailyMenu.lunch.portionNeeded +
-    dailyMenu.dinner.nonBase.proteins * dailyMenu.dinner.portionNeeded
+    dailyMenu.lunch.nonBase.proteins * dailyMenu.lunch.nonBasePortionNeeded +
+    dailyMenu.dinner.nonBase.proteins * dailyMenu.dinner.nonBasePortionNeeded
   );
 };
