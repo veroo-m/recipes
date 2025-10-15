@@ -4,7 +4,16 @@ export interface DailyMenu {
   recipe: FoodItem[];
 }
 
-const MATCH_TARGET_CALORIES = 1500;
+const MATCH_TARGET_CALORIES = 750;
+
+const breakFast = {
+  calories: 412,
+  proteins: 27,
+  fat: 5,
+  carbs: 72,
+};
+
+const availableCalories = MATCH_TARGET_CALORIES - breakFast.calories / 2;
 
 function getRandomInt(min: number, max: number) {
   const minCeiled = Math.ceil(min);
@@ -26,24 +35,26 @@ export const matchFoodItems = (foodItems: FoodItem[]) => {
 
   const caloriesFromProtein = protein.calories;
 
-  const gramsNeededProtein = protein.portion; // not needed
+  const gramsNeededProtein = protein.portion;
 
   const randomFood = otherFoods[getRandomInt(0, otherFoods.length)];
 
-  const remainingCalories = MATCH_TARGET_CALORIES - caloriesFromProtein;
+  const remainingCalories = availableCalories - caloriesFromProtein;
 
   const gramsNeeded = Math.round(
     remainingCalories / (randomFood.calories / 100)
   );
 
-  console.log(
-    "total calories",
-    protein.calories + (randomFood.calories / 100) * gramsNeeded
-  );
+  const portionNeeded = gramsNeeded / 100;
 
   console.log("protein", protein);
   console.log("randomFood", randomFood);
-  console.log("gramsNeeded", gramsNeeded);
+  console.log("Portion needed: each portion is 100gr ", portionNeeded);
+
+  console.log(
+    "total calories",
+    protein.calories + (randomFood.calories * gramsNeeded) / 100
+  );
 
   return {
     recipe: [protein, randomFood, gramsNeededProtein, gramsNeeded],
