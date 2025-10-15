@@ -1,8 +1,8 @@
-import type { DailyMenu } from "./util/menuGenerator";
+import { getTotalProteins, type DailyMenu } from "./util/menuGenerator";
 import MacrosComponent from "./MealCardComponent";
 
 type Props = {
-  dailyMenu: DailyMenu | null;
+  dailyMenu?: DailyMenu;
 };
 
 export function DailyMenuViewComponent({ dailyMenu }: Props) {
@@ -10,23 +10,43 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
     return <div>No daily menu</div>;
   }
 
-  const [lunchMenu, dinnerMenu] = dailyMenu.recipe;
+  const { lunch, dinner } = dailyMenu;
+
+  const lunchTotalCalories = lunch.base.calories + lunch.vegetableTotalCalories;
+  const dinnerTotalCalories =
+    dinner.base.calories + dinner.vegetableTotalCalories;
+
+  const totalDailyCalories = lunchTotalCalories + dinnerTotalCalories;
+
+  const totalProteins = getTotalProteins(dailyMenu);
 
   return (
     <div>
       <div className="weekly-targets">
         <div>
-          <MacrosComponent title="Lunch Menu" menu={lunchMenu} />
+          <h3>Lunch Menu ({lunchTotalCalories} cal)</h3>
+          <MacrosComponent title="Protein" menu={lunch.base} />
+          <MacrosComponent
+            title={`${lunch.nonBase.item} (${Math.round(
+              lunch.portionNeeded * 100
+            )}g)`}
+            menu={lunch.nonBase}
+          />
         </div>
 
         <div>
-          <MacrosComponent title="Dinner Menu" menu={dinnerMenu} />
+          <h3>Dinner Menu ({dinnerTotalCalories} cal)</h3>
+          <MacrosComponent title="Protein" menu={dinner.base} />
+          <MacrosComponent
+            title={`${dinner.nonBase.item} (${Math.round(
+              dinner.portionNeeded * 100
+            )}g)`}
+            menu={dinner.nonBase}
+          />
         </div>
       </div>
-      <div>Total Calories: {}</div>
-      <div>Total Proteins: {}</div>
-      <div>Total Carbs: {}</div>
-      <div>Total Fat: {}</div>
+      <div>Total Daily Calories: {totalDailyCalories}</div>
+      <div>Total Proteins: {totalProteins}g</div>
     </div>
   );
 }
