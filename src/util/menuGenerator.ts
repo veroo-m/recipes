@@ -13,7 +13,15 @@ const breakFast = {
   carbs: 72,
 };
 
-const availableCalories = MATCH_TARGET_CALORIES - breakFast.calories / 2;
+const oliveOil = {
+  calories: 88,
+  proteins: 0,
+  fat: 10,
+  carbs: 0,
+};
+
+const availableCalories =
+  MATCH_TARGET_CALORIES - breakFast.calories / 2 - oliveOil.calories;
 
 function getRandomInt(min: number, max: number) {
   const minCeiled = Math.ceil(min);
