@@ -8,7 +8,8 @@ export interface Meal {
 }
 
 export interface DailyMenu {
-  recipe: FoodItem[];
+  lunch: Meal;
+  dinner: Meal;
 }
 
 const MATCH_TARGET_CALORIES = 750;
@@ -70,4 +71,31 @@ export const createMeal = (foodItems: FoodItem[]) => {
     portionNeeded: portionNeeded,
     vegetableTotalCalories: nonBaseTotalCalories,
   };
+};
+
+export const createDailyMenu = (
+  foodItems: FoodItem[]
+): DailyMenu | undefined => {
+  if (foodItems.length === 0) return;
+
+  const lunch = createMeal(foodItems);
+  if (!lunch) return;
+
+  const notUsedInLunch = foodItems.filter(
+    (item) => item.item !== lunch.nonBase.item
+  );
+
+  const dinner = createMeal(notUsedInLunch);
+  if (!dinner) return;
+
+  return { lunch, dinner };
+};
+
+export const getTotalProteins = (dailyMenu: DailyMenu) => {
+  return (
+    dailyMenu.lunch.base.proteins +
+    dailyMenu.dinner.base.proteins +
+    dailyMenu.lunch.nonBase.proteins * dailyMenu.lunch.portionNeeded +
+    dailyMenu.dinner.nonBase.proteins * dailyMenu.dinner.portionNeeded
+  );
 };
