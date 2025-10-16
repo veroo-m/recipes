@@ -57,18 +57,17 @@ export const createMeal = (foodItems: FoodItem[]): Meal | undefined => {
   const remainingCalories = availableCalories - caloriesFromProtein;
 
   const gramsNeeded = Math.round(
-    remainingCalories / (randomFood.calories / 100)
+    (remainingCalories / randomFood.calories) * 100
   );
 
-  const portionNeeded = gramsNeeded / 100;
   const nonBaseTotalCalories = Math.round(
-    (randomFood.calories * gramsNeeded) / 100
+    (randomFood.calories / 100) * gramsNeeded
   );
 
   return {
     base: base,
     nonBase: randomFood,
-    nonBasePortionNeeded: portionNeeded,
+    nonBasePortionNeeded: gramsNeeded,
     nonBaseTotalCalories: nonBaseTotalCalories,
   };
 };

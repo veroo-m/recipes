@@ -25,23 +25,29 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
       <div className="weekly-targets">
         <div>
           <h3>Lunch Menu ({lunchTotalCalories} cal)</h3>
-          <MacrosComponent title="Protein" menu={lunch.base} />
           <MacrosComponent
-            title={`${lunch.nonBase.item} (${Math.round(
-              lunch.nonBasePortionNeeded * 100
-            )}g)`}
+            title={lunch.base.item}
+            menu={lunch.base}
+            portion={lunch.base.portion}
+          />
+          <MacrosComponent
+            title={lunch.nonBase.item}
             menu={lunch.nonBase}
+            portion={`${lunch.nonBasePortionNeeded}g`}
           />
         </div>
 
         <div>
           <h3>Dinner Menu ({dinnerTotalCalories} cal)</h3>
-          <MacrosComponent title="Protein" menu={dinner.base} />
           <MacrosComponent
-            title={`${dinner.nonBase.item} (${Math.round(
-              dinner.nonBasePortionNeeded * 100
-            )}g)`}
+            title={dinner.base.item}
+            menu={dinner.base}
+            portion={dinner.base.portion}
+          />
+          <MacrosComponent
+            title={dinner.nonBase.item}
             menu={dinner.nonBase}
+            portion={`${dinner.nonBasePortionNeeded}g`}
           />
         </div>
       </div>
