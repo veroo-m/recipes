@@ -18,7 +18,7 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
 
   const totalDailyCalories = lunchTotalCalories + dinnerTotalCalories;
 
-  const totalProteins = getTotalProteins(dailyMenu);
+  const totalProteins = Math.round(getTotalProteins(dailyMenu));
 
   return (
     <div>
