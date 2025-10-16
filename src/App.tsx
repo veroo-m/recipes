@@ -3,13 +3,24 @@ import { ImportCSVComponent } from "./ImportCSVComponent";
 import { TextInputComponent } from "./TextInputComponent";
 import { DailyMenuViewComponent } from "./DailyMenuViewComponent";
 import { useCSVData } from "./util/cvs";
-import { createDailyMenu } from "./util/menuGenerator";
-import { useMemo } from "react";
+import { createDailyMenu, type DailyMenu } from "./util/menuGenerator";
+import { useState, useEffect } from "react";
 
 function App() {
   const { isFileImported, foodItems } = useCSVData();
+  const [dailyMenu, setDailyMenu] = useState<DailyMenu | undefined>();
 
-  const dailyMenu = useMemo(() => createDailyMenu(foodItems), [foodItems]);
+  useEffect(() => {
+    if (isFileImported && foodItems.length > 0) {
+      const newMenu = createDailyMenu(foodItems);
+      setDailyMenu(newMenu);
+    }
+  }, [isFileImported, foodItems]);
+
+  const handleShuffle = () => {
+    const newMenu = createDailyMenu(foodItems);
+    setDailyMenu(newMenu);
+  };
 
   return (
     <>
@@ -28,7 +39,10 @@ function App() {
           </div>
         </div>
       ) : (
-        <DailyMenuViewComponent dailyMenu={dailyMenu} />
+        <>
+          <button onClick={handleShuffle}>Shuffle Menu</button>
+          <DailyMenuViewComponent dailyMenu={dailyMenu} />
+        </>
       )}
     </>
   );
