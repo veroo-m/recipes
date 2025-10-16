@@ -34,6 +34,7 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
             title={lunch.nonBase.item}
             menu={lunch.nonBase}
             portion={`${lunch.nonBasePortionNeeded}g`}
+            isBase={false}
           />
         </div>
 
@@ -48,6 +49,7 @@ export function DailyMenuViewComponent({ dailyMenu }: Props) {
             title={dinner.nonBase.item}
             menu={dinner.nonBase}
             portion={`${dinner.nonBasePortionNeeded}g`}
+            isBase={false}
           />
         </div>
       </div>
