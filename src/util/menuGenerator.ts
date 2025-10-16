@@ -95,7 +95,7 @@ export const getTotalProteins = (dailyMenu: DailyMenu) => {
   return (
     dailyMenu.lunch.base.proteins +
     dailyMenu.dinner.base.proteins +
-    dailyMenu.lunch.nonBase.proteins * dailyMenu.lunch.nonBasePortionNeeded +
-    dailyMenu.dinner.nonBase.proteins * dailyMenu.dinner.nonBasePortionNeeded
+    dailyMenu.lunch.nonBase.proteins +
+    dailyMenu.dinner.nonBase.proteins
   );
 };
